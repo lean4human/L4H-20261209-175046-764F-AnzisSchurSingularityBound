@@ -9,5 +9,38 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-175046-764F-AnzisSchurSingularityBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $F$ be a finite field of cardinality $q$, and let $\\lambda=(\\lambda_1,\\ldots,\\lambda_k)$ be a nonempty partition. Specialize the ring of symmetric functions over $\\mathbb Z$ to $F$ by choosing the images of the complete homogeneous generators independently and uniformly. Let $M$ be uniform among all $k\\times k$ matrices over $F$, and let $\\mathrm{GL}_k(F)$ denote the group of invertible matrices of that size.\n\nDoes the following bound hold for every such $F$ and $\\lambda$?\n\n$$\n\\Pr(s_\\lambda\\mapsto 0)\\le \\Pr(\\det M=0)\n=1-\\frac{\\lvert\\mathrm{GL}_k(F)\\rvert}{q^{k^2}}\n=1-\\prod_{j=1}^{k}(1-q^{-j}).\n$$",
+          "title": "Anzis et al. Conjecture 5.10 on an upper bound for Schur vanishing",
+          "value": "The conjecture would bound the vanishing probability of every Schur function with a given number of parts by the singularity probability of an unrestricted matrix of the same order. Proposition 5.9 shows that this bound would be sharp."
+        },
+        "zh": {
+          "statement": "设 $F$ 是基数为 $q$ 的有限域，$\\lambda=(\\lambda_1,\\ldots,\\lambda_k)$ 是非空分拆。对每个完全齐次对称函数生成元，独立、均匀地选取它在 $F$ 中的像，从而把 $\\mathbb Z$ 上的对称函数环特化到 $F$。设 $M$ 均匀取自 $F$ 上全体 $k\\times k$ 方阵，$\\mathrm{GL}_k(F)$ 表示同阶可逆矩阵群。\n\n对每个这样的 $F$ 和 $\\lambda$，下列上界是否成立？\n\n$$\n\\Pr(s_\\lambda\\mapsto 0)\\le \\Pr(\\det M=0)\n=1-\\frac{\\lvert\\mathrm{GL}_k(F)\\rvert}{q^{k^2}}\n=1-\\prod_{j=1}^{k}(1-q^{-j}).\n$$",
+          "title": "Anzis 等人关于 Schur 函数零值概率上界的猜想 5.10",
+          "value": "这一猜想把给定部件数的所有 Schur 函数的零值概率统一以上述同阶均匀方阵的奇异概率为界。由命题 5.9 可知，若猜想成立，该界可以达到。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ben Anzis",
+          "Shuli Chen",
+          "Yibo Gao",
+          "Jesse Kim",
+          "Zhaoqi Li",
+          "Rebecca Patrias"
+        ],
+        "locator": "§5.4, Conjecture 5.10 (Upper Bound), printed and PDF p. 15.",
+        "path": "README.md",
+        "prior_credit": "Anzis, Chen, Gao, Kim, Li, and Patrias pose the bound for arbitrary partitions. Their Proposition 5.9 proves exact probabilities for partitions with sufficiently spaced parts and attains the conjectured bound when the smallest part is at least the number of parts. Theorem 5.5 gives the large-field asymptotic for each fixed partition. Proposition 10.2 states an exact probability for a family with a single repeated variable.",
+        "revision": "fe65134b3bf09db0b37d49b6b3673641755cf1b7",
+        "sha256": "50dcd7a554f93070d6e0b6161c84489abe5b8a7de41179e30de2a48a7f6dafdf"
+      },
+      "state": "preparing",
+      "target_digest": "960d14de9a70db11791f2ac3aad44afeb6c21d6fee0ea442c2ab3d03ae3a5770"
+    }
+  }
 }
