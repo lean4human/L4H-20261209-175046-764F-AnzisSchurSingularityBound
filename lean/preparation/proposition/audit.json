@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A field has distinct zero and one, so the domain includes order two and excludes the empty and one-element cases.",
+      "clause": "finite-field",
+      "conclusion": "Both counts compare samples over the very same F, and their normalizing factors use its same cardinality q.",
+      "definitions": "The field structure supplies the operations over which the determinant is evaluated. The target defines q as Fintype.card F.",
+      "dependencies": "The sampled functions and matrices are finite by finiteness of their index types and of the coefficient field.",
+      "hypotheses": "Finiteness is witnessed by the Fintype instance. There is no bound on the cardinality and no assumption on characteristic.",
+      "nonvacuity": "The field of two elements, with its finite type instance, supplies a concrete input to the outer binder.",
+      "quantifiers": "The outer binder is universal in the field type F and its field and finite type structures.",
+      "scope_and_credit": "The introduction and §2 use a general finite field F_q. This is the field in the six authors’ Conjecture 5.10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition 0 < k allows a first part and excludes k = 0. Ties among parts and a smallest part equal to one are allowed.",
+      "clause": "partition",
+      "conclusion": "Each admissible partition is compared with unrestricted square matrices having order equal to its number of parts.",
+      "definitions": "Antitone on Fin k means the parts weakly decrease, and the pointwise positivity condition makes all parts positive integers.",
+      "dependencies": "The standard order on Fin k and on natural numbers realizes the weak order in the paper’s definition on p. 3.",
+      "hypotheses": "The hypotheses express exactly nonempty partitions. No prescribed total size, spacing, or staircase shape is required.",
+      "nonvacuity": "For each positive k the constant tuple with value one is positive and antitone, so the partition domain is inhabited.",
+      "quantifiers": "The target quantifies over every positive length k and every tuple of parts indexed by Fin k.",
+      "scope_and_credit": "The universal statement belongs to Conjecture 5.10. Proposition 5.9 imposes additional spacing hypotheses on its own cases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unused coordinates occur with the same multiplicity for every used-coordinate assignment. Repetitions use a shared coordinate.",
+      "clause": "specialization",
+      "conclusion": "The value being tested is the one induced by this single specialization on the Jacobi–Trudi determinant.",
+      "definitions": "A function Fin m → F stores the first m generator images. A uniform draw from that product gives independent uniform coordinates.",
+      "dependencies": "The uniform specialization in the example after Theorem 2.2 depends only on the finitely many generators in the determinant.",
+      "hypotheses": "The complete homogeneous functions in positive degrees freely generate the ring over the integers, as stated in §2 on p. 3.",
+      "nonvacuity": "At least the constant zero assignment and the constant one assignment exist because m is positive over every admitted partition.",
+      "quantifiers": "The zero count ranges over every function from Fin m to F, so each full assignment is counted once.",
+      "scope_and_credit": "The product representation is the finite counting model of the original random homomorphism of Anzis and coauthors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r = 1 the coordinate is zero and at r = m it is m − 1. The positive overflow branch is unreachable for actual entries.",
+      "clause": "coefficient-indices",
+      "conclusion": "Each matrix entry therefore reads its prescribed generator image or constant, with equal positive indices reading the same slot.",
+      "definitions": "The two constant branches return zero for negative indices and one for zero. Positive r uses the zero-based slot r − 1.",
+      "dependencies": "The integer subtraction preserves the distinction between zero and negative indices, as required by the conventions of Theorem 2.2.",
+      "hypotheses": "The prefix m = λ₁ + k − 1 suffices since λᵢ ≤ λ₁ and j − i ≤ k − 1 in one-based coordinates.",
+      "nonvacuity": "For the partition (1,1), positions (2,1) and (1,2) use the constant index zero and the last sampled coefficient, respectively.",
+      "quantifiers": "One function handles every allowed integer index, independently of its matrix position.",
+      "scope_and_credit": "These are the conventions h₀ = 1 and hᵣ = 0 for r < 0 in Theorem 2.2, printed and PDF p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 1 the matrix has a single entry at a positive index, and for larger k entries can be constants or repeated generator images.",
+      "clause": "jacobi-trudi",
+      "conclusion": "Taking .det on this matrix and testing equality to zero is the event that the specialized Schur function vanishes.",
+      "definitions": "Both positions shift by one relative to the paper, so the shifts cancel in the integer difference −i + j.",
+      "dependencies": "Theorem 2.2 gives the determinant with complete homogeneous functions. A ring homomorphism commutes with evaluation of that determinant.",
+      "hypotheses": "The function uses the part associated with the row and the same sampled assignment a throughout the matrix.",
+      "nonvacuity": "For the example λ = (2,1) the entries are a₂, a₃, 1, a₁ in row order, giving the example’s determinant a₂a₁ − a₃.",
+      "quantifiers": "The matrix constructor covers every ordered pair of row and column positions in Fin k.",
+      "scope_and_credit": "The encoding uses the complete homogeneous version for λ itself in Theorem 2.2, rather than applying the elementary version to the transpose.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For order one, only the zero entry is singular, and the matrix-side probability reduces to 1/q.",
+      "clause": "uniform-matrix",
+      "conclusion": "Counting invertible matrices by ordered bases gives ∏ from j = 0 to k − 1 of (q^k − q^j). Normalizing and taking the complement gives the displayed product form.",
+      "definitions": "Since the field is commutative, determinant zero is equivalent to singularity and the complement consists of invertible matrices.",
+      "dependencies": "The comparison uses the standard determinant characterization of invertibility over fields and the ordered-basis count in Proposition 5.9.",
+      "hypotheses": "All k² positions range over F and the whole matrix type has q^(k²) elements. The uniform law is the ordinary ratio of counts.",
+      "nonvacuity": "For every positive k the zero matrix is singular and the identity is invertible, so the matrix sample has both event types.",
+      "quantifiers": "The right count ranges over the whole type Matrix (Fin k) (Fin k) F with the single event predicate A.det = 0.",
+      "scope_and_credit": "The nearby formulas in Proposition 5.9 identify GL_k(F_q) as a count in the source bound. The manuscript explicitly displays the cardinality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 1 each probability is 1/q. Equality also occurs in the spaced case of Proposition 5.9 with smallest part at least k.",
+      "clause": "upper-bound",
+      "conclusion": "Multiplying the zero count by q^(k²) and the singular count by q^m preserves the original direction and permits equality.",
+      "definitions": "The left subtype counts zero specializations among q^m samples. The right subtype counts singular matrices among q^(k²) samples.",
+      "dependencies": "The equivalence follows by the Jacobi–Trudi identification of the event and the identity between the singular count and the complement of the invertible count.",
+      "hypotheses": "Both sample sizes are strictly positive because q is at least two. Their positivity is what licenses cross multiplication.",
+      "nonvacuity": "There are legal partitions and positive sample sizes over every admitted field. The closed proposition asks for a genuine comparison of finite counts.",
+      "quantifiers": "Under the universal finite-field and partition binders the natural-number inequality must hold for every admissible pair.",
+      "scope_and_credit": "Conjecture 5.10 states this full inequality. The authors’ exact spaced cases and fixed-partition asymptotic give partial information, and the staircase independence theorem concerns Conjecture 8.7.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c0a08f6ea706df719cf2576e60912cf4efda668b0ce79d7e24c1ff075a3c975e",
+  "repository": "lean4human/L4H-20261209-175046-764F-AnzisSchurSingularityBound",
+  "reviewer_operation": "site-review-ReI6M6TrJeeGiq_hTTDuWdAtb-bjgpoxG8W4B5WjD4g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses cover the universal finite-field and nonempty-partition binders, the uniform specialization on the complete homogeneous generators, the integer-indexed Jacobi–Trudi evaluation with its constant conventions, the uniform matrix singularity event, and the upper bound with its original inequality direction. The p. 15 bound follows as an equivalent statement from the displayed count comparison by dividing by the product of the two positive sample sizes. Section 2 supplies the definitions and Proposition 5.9 fixes the cardinality meaning of GL in the right side. All partition shapes allowed by Conjecture 5.10 are retained.",
+  "source_digest": "50dcd7a554f93070d6e0b6161c84489abe5b8a7de41179e30de2a48a7f6dafdf",
+  "target_id": "proposition"
+}

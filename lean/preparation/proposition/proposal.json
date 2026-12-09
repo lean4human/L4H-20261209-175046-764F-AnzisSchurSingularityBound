@@ -1,0 +1,116 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F$ be a finite field of cardinality $q$",
+      "id": "finite-field",
+      "lean_fragment": "∀ (F : Type u) [Field F] [Fintype F],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The partition has $k\\ge 1$ positive parts with $\\lambda_1\\ge\\cdots\\ge\\lambda_k>0$.",
+      "id": "partition",
+      "lean_fragment": "∀ (k : ℕ) (hk : 0 < k) (parts : Fin k → ℕ),\n      Antitone parts → (∀ i, 0 < parts i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "choose a single uniform tuple $(a_1,\\ldots,a_m)\\in F^m$, where $a_r$ is the image of $h_r$.",
+      "id": "specialization",
+      "lean_fragment": "(a : Fin m → F) (r : ℤ) : F :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $a_0=1$ and $a_r=0$ for $r<0$.",
+      "id": "coefficient-indices",
+      "lean_fragment": "if r < 0 then 0\n  else if r = 0 then 1\n  else if hr : r.toNat - 1 < m then a ⟨r.toNat - 1, hr⟩\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "J_\\lambda(a)=\\det\\bigl(a_{\\lambda_i-i+j}\\bigr)_{1\\le i,j\\le k}.",
+      "id": "jacobi-trudi",
+      "lean_fragment": "Matrix.of fun i j =>\n    anzisSchur510Coefficient a ((parts i : ℤ) - (i.val : ℤ) + (j.val : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $M$ be uniform among all $k\\times k$ matrices over $F$, and let $\\mathrm{GL}_k(F)$ denote the group of invertible matrices of that size.",
+      "id": "uniform-matrix",
+      "lean_fragment": "Nat.card {A : Matrix (Fin k) (Fin k) F // A.det = 0} * q ^ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Pr(s_\\lambda\\mapsto 0)\\le \\Pr(\\det M=0)\n=1-\\frac{\\lvert\\mathrm{GL}_k(F)\\rvert}{q^{k^2}}\n=1-\\prod_{j=1}^{k}(1-q^{-j}).",
+      "id": "upper-bound",
+      "lean_fragment": "let m := parts ⟨0, hk⟩ + k - 1\n        let q := Fintype.card F\n        Nat.card {a : Fin m → F // (anzisSchur510JacobiTrudi parts a).det = 0} * q ^ (k * k) ≤\n          Nat.card {A : Matrix (Fin k) (Fin k) F // A.det = 0} * q ^ m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fe65134b3bf09db0b37d49b6b3673641755cf1b7",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the complete conjecture. It evaluates the Jacobi–Trudi determinant on one uniform tuple of generator images and states the probability inequality by cross multiplying two positive finite sample sizes.",
+      "credit": "Ben Anzis, Shuli Chen, Yibo Gao, Jesse Kim, Zhaoqi Li, and Rebecca Patrias proposed Conjecture 5.10 in Jacobi–Trudi Determinants over Finite Fields, arXiv:1611.00216v1, §5.4, p. 15. Their Proposition 5.9 proves the spaced-part cases, and Theorem 5.5 gives the asymptotic for a fixed partition. Proposition 10.2 states a formula for the single-repeated-variable family.",
+      "motivation": "For a fixed number of parts, this conjecture asks whether the singularity probability of an unrestricted square matrix bounds the probability that a randomly specialized Schur function vanishes. Proposition 5.9 attains this upper bound for sufficiently spaced partitions whose smallest part is at least the number of parts.",
+      "statement": "Let $F$ be a finite field of cardinality $q$, and let $\\lambda=(\\lambda_1,\\ldots,\\lambda_k)$ be a nonempty partition. Specialize the ring of symmetric functions over $\\mathbb Z$ to $F$ by choosing the images of the complete homogeneous generators independently and uniformly. Let $M$ be uniform among all $k\\times k$ matrices over $F$, and let $\\mathrm{GL}_k(F)$ denote the group of invertible matrices of that size.\n\nDoes the following bound hold for every such $F$ and $\\lambda$?\n\n$$\n\\Pr(s_\\lambda\\mapsto 0)\\le \\Pr(\\det M=0)\n=1-\\frac{\\lvert\\mathrm{GL}_k(F)\\rvert}{q^{k^2}}\n=1-\\prod_{j=1}^{k}(1-q^{-j}).\n$$",
+      "title": "Anzis et al. Conjecture 5.10 on an upper bound for Schur vanishing"
+    },
+    "zh": {
+      "contribution": "形式化涵盖任意有限域和非空分拆。一个均匀元组提供 Jacobi–Trudi 行列式所需的全部生成元像，再以两个正的样本空间基数交叉相乘，表达原文的概率不等式。",
+      "credit": "Ben Anzis、Shuli Chen、Yibo Gao、Jesse Kim、Zhaoqi Li 和 Rebecca Patrias 在 arXiv:1611.00216v1 第 15 页第 5.4 节提出猜想 5.10。原作者在命题 5.9 证明有间距限制的情形，在定理 5.5 给出固定分拆的渐近式，并在命题 10.2 陈述恰有一个重复变量时的精确公式。",
+      "motivation": "猜想询问同阶均匀方阵的奇异概率，能否统一约束给定部件数的 Schur 函数在随机特化下的零值概率。命题 5.9 表明，若分拆的部件间距足够且最小部件至少等于部件数，这个上界可以达到。",
+      "statement": "设 $F$ 是基数为 $q$ 的有限域，$\\lambda=(\\lambda_1,\\ldots,\\lambda_k)$ 是非空分拆。对每个完全齐次对称函数生成元，独立、均匀地选取它在 $F$ 中的像，从而把 $\\mathbb Z$ 上的对称函数环特化到 $F$。设 $M$ 均匀取自 $F$ 上全体 $k\\times k$ 方阵，$\\mathrm{GL}_k(F)$ 表示同阶可逆矩阵群。\n\n对每个这样的 $F$ 和 $\\lambda$，下列上界是否成立？\n\n$$\n\\Pr(s_\\lambda\\mapsto 0)\\le \\Pr(\\det M=0)\n=1-\\frac{\\lvert\\mathrm{GL}_k(F)\\rvert}{q^{k^2}}\n=1-\\prod_{j=1}^{k}(1-q^{-j}).\n$$",
+      "title": "Anzis 等人关于 Schur 函数零值概率上界的猜想 5.10"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-175046-764F-AnzisSchurSingularityBound",
+  "review_scope": {
+    "boundary_cases": "The source uses partitions of positive integers. Equal parts and a smallest part of one are permitted. For k = 1 both events have probability 1/q. The integer coefficient index gives one at zero and zero when negative.",
+    "correspondence": {
+      "conclusion": "The normalized zero count for the Jacobi–Trudi determinant is at most the normalized singular count for all k by k matrices. The singular count is the complement of the invertible count.",
+      "correspondence": "Replace the one-based row and column positions simultaneously by zero-based positions. Bound every used positive coefficient index by m = λ₁ + k − 1. The full tuple and matrix sample spaces have positive sizes q^m and q^(k²), so clearing them preserves the inequality.",
+      "definitions": "Section 2, pp. 3–4 defines partitions and complete homogeneous generators. Theorem 2.2 and the ensuing example specify the Jacobi–Trudi determinant, the index conventions, and uniform specialization by generator images.",
+      "hypotheses": "F ranges over finite fields, and the partition has a positive number of positive, weakly decreasing parts. The two uniform laws are the product law on generator images and the uniform law on all square matrices of that order.",
+      "reviewer": "site-review-ReI6M6TrJeeGiq_hTTDuWdAtb-bjgpoxG8W4B5WjD4g",
+      "scope": "The conjecture covers arbitrary finite fields and all nonempty partitions, including repeated parts. Proposition 5.9 has spacing hypotheses, Theorem 5.5 is asymptotic, and Conjecture 8.7 concerns joint patterns restricted to staircases of one parity.",
+      "source_statement": "Conjecture 5.10 in §5.4, printed and PDF p. 15 of arXiv:1611.00216v1, compares Schur vanishing for every partition with the singularity probability of an unrestricted matrix of the same order over the finite field."
+    },
+    "dependencies": "The comparison uses the integer-indexed Jacobi–Trudi identity, the independent uniform generator images, ordinary determinant singularity, and finite cardinality arithmetic. Both Lean imports are from Mathlib.",
+    "domains": "Field and Fintype instances quantify over finite fields of arbitrary characteristic. Fin k indexes the parts and both matrix axes, and Fin m indexes the uniformly sampled generator images.",
+    "nonvacuity": "A finite field has distinct zero and one, so both sample sizes are positive. For every positive k the all-one partition is admissible. Taking q = 2 and k = 1 already gives two assignments and two matrices, with one zero in each space.",
+    "preparer": "site-publication-fe65134b3bf09db0b37d49b6b3673641755cf1b7",
+    "reviewer": "site-review-ReI6M6TrJeeGiq_hTTDuWdAtb-bjgpoxG8W4B5WjD4g",
+    "source_sha256": "50dcd7a554f93070d6e0b6161c84489abe5b8a7de41179e30de2a48a7f6dafdf",
+    "target_digest": "960d14de9a70db11791f2ac3aad44afeb6c21d6fee0ea442c2ab3d03ae3a5770"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ben Anzis",
+      "Shuli Chen",
+      "Yibo Gao",
+      "Jesse Kim",
+      "Zhaoqi Li",
+      "Rebecca Patrias"
+    ],
+    "locator": "§5.4, Conjecture 5.10 (Upper Bound), printed and PDF p. 15.",
+    "path": "README.md",
+    "prior_credit": "Anzis, Chen, Gao, Kim, Li, and Patrias pose the bound for arbitrary partitions. Their Proposition 5.9 proves exact probabilities for partitions with sufficiently spaced parts and attains the conjectured bound when the smallest part is at least the number of parts. Theorem 5.5 gives the large-field asymptotic for each fixed partition. Proposition 10.2 states an exact probability for a family with a single repeated variable.",
+    "revision": "fe65134b3bf09db0b37d49b6b3673641755cf1b7",
+    "sha256": "50dcd7a554f93070d6e0b6161c84489abe5b8a7de41179e30de2a48a7f6dafdf"
+  },
+  "source_digest": "50dcd7a554f93070d6e0b6161c84489abe5b8a7de41179e30de2a48a7f6dafdf",
+  "sources": {
+    "README.md": {
+      "sha256": "50dcd7a554f93070d6e0b6161c84489abe5b8a7de41179e30de2a48a7f6dafdf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finite.Card\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nuniverse u\n\ndef anzisSchur510Coefficient {F : Type u} [Field F] {m : ℕ}\n    (a : Fin m → F) (r : ℤ) : F :=\n  if r < 0 then 0\n  else if r = 0 then 1\n  else if hr : r.toNat - 1 < m then a ⟨r.toNat - 1, hr⟩\n  else 0\n\ndef anzisSchur510JacobiTrudi {F : Type u} [Field F] {k m : ℕ}\n    (parts : Fin k → ℕ) (a : Fin m → F) : Matrix (Fin k) (Fin k) F :=\n  Matrix.of fun i j =>\n    anzisSchur510Coefficient a ((parts i : ℤ) - (i.val : ℤ) + (j.val : ℤ))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type u) [Field F] [Fintype F],\n    ∀ (k : ℕ) (hk : 0 < k) (parts : Fin k → ℕ),\n      Antitone parts → (∀ i, 0 < parts i) →\n        let m := parts ⟨0, hk⟩ + k - 1\n        let q := Fintype.card F\n        Nat.card {a : Fin m → F // (anzisSchur510JacobiTrudi parts a).det = 0} * q ^ (k * k) ≤\n          Nat.card {A : Matrix (Fin k) (Fin k) F // A.det = 0} * q ^ m\n",
+    "state": "preparing",
+    "target_digest": "960d14de9a70db11791f2ac3aad44afeb6c21d6fee0ea442c2ab3d03ae3a5770"
+  },
+  "target_id": "proposition"
+}
