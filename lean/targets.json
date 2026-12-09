@@ -24,6 +24,30 @@
           "value": "这一猜想把给定部件数的所有 Schur 函数的零值概率统一以上述同阶均匀方阵的奇异概率为界。由命题 5.9 可知，若猜想成立，该界可以达到。"
         }
       },
+      "review": {
+        "boundary_cases": "The source uses partitions of positive integers. Equal parts and a smallest part of one are permitted. For k = 1 both events have probability 1/q. The integer coefficient index gives one at zero and zero when negative.",
+        "correspondence": {
+          "conclusion": "The normalized zero count for the Jacobi–Trudi determinant is at most the normalized singular count for all k by k matrices. The singular count is the complement of the invertible count.",
+          "correspondence": "Replace the one-based row and column positions simultaneously by zero-based positions. Bound every used positive coefficient index by m = λ₁ + k − 1. The full tuple and matrix sample spaces have positive sizes q^m and q^(k²), so clearing them preserves the inequality.",
+          "definitions": "Section 2, pp. 3–4 defines partitions and complete homogeneous generators. Theorem 2.2 and the ensuing example specify the Jacobi–Trudi determinant, the index conventions, and uniform specialization by generator images.",
+          "hypotheses": "F ranges over finite fields, and the partition has a positive number of positive, weakly decreasing parts. The two uniform laws are the product law on generator images and the uniform law on all square matrices of that order.",
+          "reviewer": "site-review-ReI6M6TrJeeGiq_hTTDuWdAtb-bjgpoxG8W4B5WjD4g",
+          "scope": "The conjecture covers arbitrary finite fields and all nonempty partitions, including repeated parts. Proposition 5.9 has spacing hypotheses, Theorem 5.5 is asymptotic, and Conjecture 8.7 concerns joint patterns restricted to staircases of one parity.",
+          "source_statement": "Conjecture 5.10 in §5.4, printed and PDF p. 15 of arXiv:1611.00216v1, compares Schur vanishing for every partition with the singularity probability of an unrestricted matrix of the same order over the finite field."
+        },
+        "dependencies": "The comparison uses the integer-indexed Jacobi–Trudi identity, the independent uniform generator images, ordinary determinant singularity, and finite cardinality arithmetic. Both Lean imports are from Mathlib.",
+        "domains": "Field and Fintype instances quantify over finite fields of arbitrary characteristic. Fin k indexes the parts and both matrix axes, and Fin m indexes the uniformly sampled generator images.",
+        "evidence": {
+          "audit_sha256": "c37724d434f90a6437e8f2808ab04fa2e1826f605dd711bfea73a5286da82f02",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c0a08f6ea706df719cf2576e60912cf4efda668b0ce79d7e24c1ff075a3c975e"
+        },
+        "nonvacuity": "A finite field has distinct zero and one, so both sample sizes are positive. For every positive k the all-one partition is admissible. Taking q = 2 and k = 1 already gives two assignments and two matrices, with one zero in each space.",
+        "preparer": "site-publication-fe65134b3bf09db0b37d49b6b3673641755cf1b7",
+        "reviewer": "site-review-ReI6M6TrJeeGiq_hTTDuWdAtb-bjgpoxG8W4B5WjD4g",
+        "source_sha256": "50dcd7a554f93070d6e0b6161c84489abe5b8a7de41179e30de2a48a7f6dafdf",
+        "target_digest": "960d14de9a70db11791f2ac3aad44afeb6c21d6fee0ea442c2ab3d03ae3a5770"
+      },
       "source": {
         "authors": [
           "Ben Anzis",
@@ -39,7 +63,7 @@
         "revision": "fe65134b3bf09db0b37d49b6b3673641755cf1b7",
         "sha256": "50dcd7a554f93070d6e0b6161c84489abe5b8a7de41179e30de2a48a7f6dafdf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "960d14de9a70db11791f2ac3aad44afeb6c21d6fee0ea442c2ab3d03ae3a5770"
     }
   }
